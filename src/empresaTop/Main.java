@@ -9,24 +9,25 @@ public class Main {
 		Scanner input = new Scanner(System.in);
 		
 		while(true) {
-			System.out.println("Digite o título da Norma: ");
-			String titulo = input.nextLine();
+			System.out.print("Digite o título da Norma: ");
+			String tituloNorma = input.nextLine();
 			
-			if(titulo.equals("Fim") || titulo.equals("fim")) {
+			if(tituloNorma.equals("Fim") || tituloNorma.equals("fim")) {
 				break;
 			}
-			Norma norma = ns.criarNorma(input, titulo);
+			Norma norma = ns.criarNorma(input, tituloNorma);
 			while(true) {
 				AnexoTecnico anexo = ns.criarAnexoTecnico(input);
-				
-				break; 
+				if(anexo == null) {
+					break;
+				}
+				norma.addAnexo(anexo);
 			}
-			norma.addAnexo(anexo);
-			ns.addNorma(norma);
-
+			
+			if(!norma.equals(null)) ns.addNorma(norma);
 		}
 		
-		
+		ns.normaTodas();
 		
 		
 	}

@@ -1,9 +1,6 @@
 package empresaTop;
 
 import java.time.LocalDate;
-import java.util.Date;
-
-import javax.swing.JOptionPane;
 
 public class AnexoTecnico {
 
