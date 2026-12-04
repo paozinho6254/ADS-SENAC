@@ -1,0 +1,26 @@
+# Diferenças entre Fila, Lista e Pilha
+
+Na ciência da computação, a eficiência de um sistema não depende apenas da lógica dos algoritmos empregados, mas também da maneira como as informações são organizadas na memória. As estruturas de dados lineares — especificamente a **Lista**, a **Fila** e a **Pilha** — constituem os pilares fundamentais para o armazenamento e a manipulação de coleções de elementos. Embora compartilhem a natureza sequencial de organização, cada uma impõe regras próprias de inserção, remoção e acesso que determinam seu comportamento computacional e sua adequação a diferentes problemas do mundo real.
+
+A **Lista** caracteriza-se como uma coleção ordenada e dinâmica de elementos que oferece ampla flexibilidade operacional, permitindo inserir, consultar, atualizar e remover itens em qualquer posição (início, meio ou fim). Ela pode ser implementada de forma contígua na memória (como vetores dinâmicos) ou por meio de nós interligados por referências, originando variações como listas simplesmente encadeadas, duplamente encadeadas e circulares. Na prática, a lista é utilizada em carrinhos de compras de lojas virtuais — onde o consumidor adiciona, altera quantidades ou remove produtos em qualquer ordem — e em listas de reprodução de mídia (*playlists*), nas quais o usuário reordena ou exclui faixas livremente.
+
+Em contrapartida, a **Fila** (*queue*) restringe o fluxo de manipulação ao princípio **FIFO** (*First In, First Out* — "o primeiro a entrar é o primeiro a sair"). Nessa estrutura, toda inserção (*enqueue*) ocorre exclusivamente na extremidade final, enquanto toda remoção (*dequeue*) acontece estritamente na extremidade inicial. Essa disciplina garante que a ordem cronológica de chegada seja rigorosamente preservada. Exemplos concretos incluem sistemas de gerenciamento de pedidos em restaurantes, filas de impressão (*spoolers*) que processam documentos conforme a ordem de envio, centrais de atendimento telefônico e escalonadores de tarefas em sistemas operacionais.
+
+Já a **Pilha** (*stack*) opera sob o princípio oposto, denominado **LIFO** (*Last In, First Out* — "o último a entrar é o primeiro a sair"), comportando-se de maneira análoga a uma pilha de pratos. Tanto a inserção (*push*) quanto a remoção (*pop*) são realizadas em uma única extremidade chamada de topo. Esse mecanismo de inversão de ordem torna a pilha indispensável em funcionalidades de "Desfazer" (*Undo*) em editores de texto, no histórico de navegação de navegadores web (botão "Voltar"), na avaliação de expressões matemáticas por compiladores e na pilha de chamadas (*call stack*) que gerencia a execução de sub-rotinas e algoritmos recursivos na memória.
+
+## Comparativo de Complexidade das Operações
+
+Sob a perspectiva da análise de algoritmos, as diferenças estruturais entre essas três abordagens refletem-se diretamente na complexidade assintótica de suas operações básicas:
+
+| Estrutura de Dados | Inserção | Remoção | Acesso / Busca | Principal Vantagem | Principal Desvantagem | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| **Fila** | $O(1)$ no final | $O(1)$ no início | $O(n)$ (apenas início visível) | Processamento cronológico imediato nas pontas | Não permite acesso direto nem alterações no meio | 
+| **Pilha** | $O(1)$ no topo | $O(1)$ no topo | $O(n)$ (apenas topo visível) | Controle instantâneo de estado e retrocesso | Elementos inferiores ficam inacessíveis sem desempilhar | 
+| **Lista (Array)** | $O(1)$ no final; $O(n)$ no início/meio | $O(1)$ no final; $O(n)$ no início/meio | $O(1)$ por índice | Acesso direto instantâneo a qualquer posição | Custo alto de deslocamento (*shifting*) ao alterar o meio | 
+| **Lista (Encadeada)** | $O(1)$ nas pontas ou posição conhecida | $O(1)$ nas pontas ou posição conhecida | $O(n)$ (percurso sequencial) | Inserções e remoções sem realocação de memória | Acesso lento por posição devido à leitura sequencial | 
+
+Na **Fila** e na **Pilha**, a restrição de manipular apenas as extremidades garante que as operações de inserção e remoção sejam executadas em tempo constante $O(1)$, independentemente do volume de dados armazenados, desde que se mantenham referências diretas ao início/fim (na fila) ou ao topo (na pilha). Contudo, essa mesma restrição representa uma desvantagem caso seja necessário localizar um item intermediário, exigindo uma varredura linear $O(n)$. Por sua vez, a **Lista** oferece o melhor equilíbrio para manipulação arbitrária, mas exige um compromisso arquitetural: listas baseadas em vetores entregam acesso indexado instantâneo $O(1)$ às custas de deslocamentos $O(n)$ nas inserções intermediárias, enquanto listas encadeadas eliminam o deslocamento na inserção/remoção $O(1)$, mas penalizam a busca por índice com tempo $O(n)$.
+
+## Conclusão
+
+Portanto, a escolha entre Fila, Lista e Pilha não se resume a identificar uma estrutura tecnicamente superior em todos os cenários, mas sim em alinhar a política de acesso dos dados às regras de negócio do problema. Enquanto a Lista atende cenários que demandam liberdade de consulta e edição posicional, a Fila assegura justiça e ordem sequencial no processamento de demandas, e a Pilha oferece controle eficiente sobre estados temporários e operações reversíveis.
